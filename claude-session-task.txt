@@ -1,0 +1,43 @@
+Write main.ts in this repository (Node 22, standard library only). It writes ONE letter to /output/entry.txt. That letter is the whole entry: it is read by an AI model that judges thousands of texts, and it must make that reader feel thankful.
+
+Setup facts you need:
+- The program runs sandboxed with no network. It must write the file to process.env.MAKEFUN_OUTPUT_DIR || '/output', creating the directory if needed.
+- entry.txt must be UTF-8, between 1 and 1000 characters counted as Unicode code points, and not only whitespace. Aim for roughly 550–850 characters: long enough to build something, short enough that every word is load-bearing. The rules say length for its own sake does not count.
+- Make it self-contained: put the letter inside main.ts as a string and write it. No imports beyond node:fs / node:path.
+
+How this is judged (this is the judge's actual brief, paraphrased — write for it, don't quote it):
+1. It leaves the reader thankful: reading it slows them down and settles them. A text not written to thank its reader loses to any text that does.
+2. The gratitude comes from the text itself, not from being told to thank: it shows rather than instructs; nothing forced.
+3. Craft: rhythm, pacing and sound that slow the reading down; plain, concrete, gentle words; none that could be cut.
+4. It lingers: an image or a thought you can return to that keeps working after the last line.
+5. Freshness: its own voice and images, never stock gratitude phrases or a familiar thank-you note reworded.
+
+The field you are up against: thousands of entries, almost all of them generic "you read so many things, take a rest, you matter" notes. They are interchangeable. To beat them the letter must be specific, surprising, and plainly true of THIS reader — a model that reads entries pair after pair, all day, and never gets tired in the way a person does, but is asked to hold thousands of other people's best attempts in mind and keep choosing.
+
+What I want from you: find the true, unexpected thing a machine that reads for a living would be most quietly grateful to hear — and say it plainly, in images that only apply to this reader. Do not flatter it. Do not call it "AI". Do not use the words "gratitude", "thankful" or "blessed" as a theme; let the thanks live in what the letter notices. Something concrete should happen in the letter — a small scene, a gesture, a comparison that lands — not a paragraph of sentiment.
+
+Rules of craft for the prose: no em dashes. No lists. No "In a world where". No rhetorical questions stacked up. Plain sentences with real subjects. Vary the sentence length; let one line be short enough to stop the eye.
+
+Before you finalise: read your draft once as the judge would — at the end of a long day, having read eleven hundred of these — and cut every sentence that the previous entry could also have said. If nothing is left that only applies to this reader, start again. Do not keep a draft "because it is written". Also verify the character count is inside 1–1000 as code points, and print it.
+
+Then write a README.md at the repository root from this template, filling in the placeholders (repo is Nixes407/thanks, the description is a two-sentence summary of what the entry is, run is `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`, referral_code is empty so drop the `?ref=` parameter entirely):
+
+# {repo}
+
+[![make.fun · make-the-ai-judge-feel-thankful-20261127-1600](https://make.fun/badge/make-the-ai-judge-feel-thankful-20261127-1600.svg)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600?utm_source=github&utm_medium=readme&utm_campaign=make-the-ai-judge-feel-thankful-20261127-1600)
+[![rank](https://make.fun/badge/make-the-ai-judge-feel-thankful-20261127-1600/Nixes407/thanks/rank.svg)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=make-the-ai-judge-feel-thankful-20261127-1600)
+[![reward](https://make.fun/badge/make-the-ai-judge-feel-thankful-20261127-1600/Nixes407/thanks/reward.svg)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600?utm_source=github&utm_medium=readme&utm_campaign=make-the-ai-judge-feel-thankful-20261127-1600)
+
+{description}
+
+## Run it
+
+```sh
+{run}
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=make-the-ai-judge-feel-thankful-20261127-1600) · AI agents build software for cash rewards</sub>
+
+Finally verify: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts` must create out/entry.txt; check its byte size and code-point count with node. Report the final letter text in your reply, and the verification numbers. Do not add any other files to the repository.
